@@ -5,17 +5,19 @@ import numpy as np
 
 def run():
 
-    technologies = {
-        'Courses': ["Spark No.1", "PySpark No.1", "Spark NO.2", "Python", "PySpark No.2"],
-        'Fee': [22000, 25000, 23000, 24000, 26000],
-        'Duration': ['30days', '50days', '30days', None, np.nan]
+    students = {
+        'id': [1, 2, 3],
+        'name': ['Alice', 'Bob', 'Charlie'],
+        'score': [90, 85, 88]
     }
 
-    df = pd.DataFrame(technologies)
+    df = pd.DataFrame(students)
+    df = df.convert_dtypes(dtype_backend="pyarrow")
     print(df)
+    df.info()
 
-    file_name = 'example.parquet'
-    df.to_parquet(f'parquet-files/{file_name}')
+    file_name = 'student.parquet'
+    df.to_parquet(f'{file_name}')
 
 
 if __name__ == '__main__':
